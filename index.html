@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GetLabour.com — Hire Verified Blue-Collar Professionals Near You</title>
+  <meta name="description" content="GetLabour.com connects homeowners, facility managers, and businesses across Nigeria with NIN-verified electricians, plumbers, solar technicians, carpenters, AC engineers, and more. Transparent rates and escrow-protected payouts." />
+  <meta property="og:title" content="GetLabour.com — Trusted Blue-Collar Marketplace" />
+  <meta property="og:description" content="Book vetted electricians, plumbers, solar installers, AC techs, and builders with escrow protection and transparent pricing." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141A1F'/%3E%3Cpath d='M18.6 9.8a1.2 1.2 0 0 0 0 1.7l1.9 1.9a1.2 1.2 0 0 0 1.7 0l3.5-3.5a5.5 5.5 0 0 1-7.3 7.3L12.1 23.5a2 2 0 0 1-2.8-2.8l6.3-6.3a5.5 5.5 0 0 1 7.3-7.3z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(-2 0) scale(0.92)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" id="brand-logo" aria-label="GetLabour.com Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span>GetLabour<span class="brand-tld">.com</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#find-pros">Find Pros</a>
+        <a href="#job-board">Job Board</a>
+        <a href="#rate-guide">Cost Guide</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#for-artisans">For Artisans</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost activity-btn" id="open-activity-btn">
+          <span>My Activity</span>
+          <span class="count-pill" id="activity-count">0</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="nav-join-pro-btn">Join as a Pro</button>
+        <button type="button" class="btn btn-primary btn-sm" id="nav-post-job-btn">Post a Job</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#find-pros">Find Pros</a>
+    <a href="#job-board">Job Board</a>
+    <a href="#rate-guide">Cost Guide</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#for-artisans">For Artisans</a>
+    <div class="mobile-nav-actions">
+      <button type="button" class="btn btn-outline" id="mobile-activity-btn" style="flex:1">My Activity (<span id="mobile-activity-count">0</span>)</button>
+      <button type="button" class="btn btn-primary" id="mobile-post-job-btn" style="flex:1">Post a Job</button>
+    </div>
+    <button type="button" class="btn btn-dark btn-full" id="mobile-join-pro-btn" style="margin-top:6px">Join as a Pro</button>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Reliable skilled hands, ready when you need them.</h1>
+          <p class="hero-copy">
+            Connect directly with NIN-verified electricians, plumbers, solar technicians, carpenters, and builders across Nigeria. Clear upfront pricing, escrow protection, and work guaranteed.
+          </p>
+
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Search skilled professionals">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <label for="hero-trade-input" class="sr-only">What service do you need?</label>
+              <input type="text" id="hero-trade-input" placeholder="Try electrician, plumber, solar..." autocomplete="off" list="trade-suggestions" />
+              <datalist id="trade-suggestions">
+                <option value="Electrician"></option>
+                <option value="Plumber"></option>
+                <option value="Solar &amp; Inverter"></option>
+                <option value="AC Technician"></option>
+                <option value="Carpenter"></option>
+                <option value="Painter"></option>
+                <option value="Welder"></option>
+                <option value="Tiler"></option>
+                <option value="Generator Tech"></option>
+                <option value="Cleaner"></option>
+              </datalist>
+            </div>
+
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <label for="hero-city-select" class="sr-only">Select city</label>
+              <select id="hero-city-select">
+                <option value="">All cities</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja</option>
+                <option value="Port Harcourt">Port Harcourt</option>
+                <option value="Ibadan">Ibadan</option>
+                <option value="Kano">Kano</option>
+                <option value="Enugu">Enugu</option>
+                <option value="Benin City">Benin City</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary hero-search-btn" id="hero-search-submit">Find Pros</button>
+          </form>
+
+          <div class="hero-tags" aria-label="Popular searches">
+            <span>Popular:</span>
+            <button type="button" class="hero-tag-btn" data-quick-trade="Solar &amp; Inverter">Solar Installer</button>
+            <button type="button" class="hero-tag-btn" data-quick-trade="Electrician">Emergency Electrician</button>
+            <button type="button" class="hero-tag-btn" data-quick-trade="Plumber">Leak Repair</button>
+            <button type="button" class="hero-tag-btn" data-quick-trade="AC Technician">AC Servicing</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/hero_artisans.jpg" alt="Two verified Nigerian electrical and solar technicians inspecting a residential inverter and breaker panel" width="1080" height="810" />
+          </div>
+          <div class="hero-trust-card" aria-label="Escrow protection notice">
+            <div class="hero-trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Protected until sign-off</strong>
+              <span>Payment releases only after you confirm the job is done right.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="trust-strip" aria-label="Platform trust highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/>
+            </svg>
+          </div>
+          <div>
+            <strong>NIN &amp; Trade Verified</strong>
+            <span>ID, phone &amp; guarantor vetted</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Escrow Payouts</strong>
+            <span>Zero surprise charges</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <strong class="tabular">35 min Avg Response</strong>
+            <span>Same-day emergency dispatch</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <strong class="tabular">18,400+ Jobs Done</strong>
+            <span>Across 7 major Nigerian cities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Trade -->
+    <section class="section section-tight" id="trades">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="section-eyebrow">Skilled Categories</p>
+            <h2 class="section-title">Browse professionals by trade</h2>
+            <p class="section-subtitle">Select a category to instantly filter vetted pros and see typical call-out rates.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-trade-btn">View all trades</button>
+        </div>
+
+        <div class="trades-grid" id="trades-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Verified Pros Directory -->
+    <section class="section" id="find-pros" style="padding-top: 28px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="section-eyebrow">Verified Directory</p>
+            <h2 class="section-title">Top-rated tradespeople near you</h2>
+            <p class="section-subtitle">Inspect profiles, verified credentials, and starting rates before you book.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="directory-post-job-btn">Post a Custom Job</button>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filter professionals">
+          <div class="filter-controls">
+            <label for="filter-trade" class="sr-only">Filter by trade</label>
+            <select id="filter-trade" class="filter-select">
+              <option value="">All trades</option>
+            </select>
+
+            <label for="filter-city" class="sr-only">Filter by city</label>
+            <select id="filter-city" class="filter-select">
+              <option value="">All cities</option>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja</option>
+              <option value="Port Harcourt">Port Harcourt</option>
+              <option value="Ibadan">Ibadan</option>
+              <option value="Kano">Kano</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Benin City">Benin City</option>
+            </select>
+
+            <label for="filter-sort" class="sr-only">Sort professionals</label>
+            <select id="filter-sort" class="filter-select">
+              <option value="featured">Recommended</option>
+              <option value="rating">Highest rated</option>
+              <option value="price-low">Lowest call-out rate</option>
+              <option value="jobs">Most jobs completed</option>
+            </select>
+
+            <button type="button" class="toggle-chip" id="filter-available-btn" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Available today
+            </button>
+          </div>
+
+          <div class="filter-summary">
+            <span id="pros-count-label" class="tabular">Showing 5 featured pros</span>
+            <button type="button" class="reset-link" id="reset-filters-btn" hidden>Reset</button>
+          </div>
+        </div>
+
+        <div class="pros-grid" id="pros-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <div class="directory-footer">
+          <button type="button" class="btn btn-outline btn-lg" id="toggle-all-pros-btn">Show all professionals</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Job Board -->
+    <section class="section section-surface" id="job-board">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="section-eyebrow">Open Hirer Requests</p>
+            <h2 class="section-title">Live job board</h2>
+            <p class="section-subtitle">Hiring for a specific project? Post your brief and receive competitive quotes from nearby pros. Artisans can submit quotes directly below.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label for="job-filter-trade" class="sr-only">Filter open jobs by trade</label>
+            <select id="job-filter-trade" class="filter-select">
+              <option value="">All open trades</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="board-post-job-btn">Post a Job</button>
+          </div>
+        </div>
+
+        <div class="jobs-grid" id="jobs-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="section-eyebrow">How GetLabour Works</p>
+            <h2 class="section-title">From breakdown to fixed in three clear steps</h2>
+          </div>
+          <div class="role-tabs" role="tablist" aria-label="Choose role">
+            <button type="button" class="role-tab active" role="tab" aria-selected="true" id="tab-hirer" data-role="hirer">For Hirers</button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" id="tab-artisan" data-role="artisan">For Artisans</button>
+          </div>
+        </div>
+
+        <div class="steps-grid" id="steps-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Guarantee & Cost Estimator -->
+    <section class="section section-surface" id="rate-guide">
+      <div class="container split-grid">
+        <div>
+          <p class="section-eyebrow">Fair &amp; Protected</p>
+          <h2 class="section-title">Built on trust, not guesswork</h2>
+          <p class="section-subtitle">Every booking on GetLabour.com is backed by transparent pricing benchmarks, verified identities, and payout protection for both sides.</p>
+
+          <div class="guarantee-list">
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Four-Point Verification</h4>
+                <p>Pros pass NIN validation, live phone check, local guarantor confirmation, and hands-on trade reference screening before receiving a badge.</p>
+              </div>
+            </div>
+
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Escrow Payment Hold</h4>
+                <p>Your deposit sits safely in GetLabour Escrow and is released to the artisan only after you mark the work complete—protecting both hirer and worker.</p>
+              </div>
+            </div>
+
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/>
+                </svg>
+              </div>
+              <div>
+                <h4>14-Day Workmanship Warranty</h4>
+                <p>If an issue returns within 14 days of sign-off on a standard repair, we arrange a free rework visit or partial refund under our dispute desk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cost Estimator -->
+        <div class="estimator-card">
+          <h3>Quick Cost Estimator</h3>
+          <p>Check typical Nigerian labour rates before you post a job or negotiate.</p>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="est-trade">Select trade</label>
+              <select id="est-trade" class="select"></select>
+            </div>
+            <div class="form-group">
+              <label for="est-scope">Job size</label>
+              <select id="est-scope" class="select">
+                <option value="minor">Quick fix / Inspection</option>
+                <option value="standard" selected>Standard repair / Install</option>
+                <option value="major">Full project / Multi-day</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="est-city">Location</label>
+              <select id="est-city" class="select">
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja</option>
+                <option value="Port Harcourt">Port Harcourt</option>
+                <option value="Ibadan">Ibadan</option>
+                <option value="Kano">Kano</option>
+                <option value="Enugu">Enugu</option>
+                <option value="Benin City">Benin City</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="estimate-result">
+            <div>
+              <div class="estimate-label">Typical labour range</div>
+              <div class="estimate-range" id="est-output">₦25,000 – ₦45,000</div>
+            </div>
+            <span class="ver-badge" id="est-duration">2–4 hrs est.</span>
+          </div>
+          <p class="estimate-note">Labour estimate excludes replacement parts &amp; heavy materials unless agreed on quote.</p>
+
+          <button type="button" class="btn btn-dark btn-full" id="est-post-job-btn">Post This Job With Estimate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="section-eyebrow">Community Voices</p>
+            <h2 class="section-title">Trusted by homeowners and tradespeople</h2>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">"Our office DB board tripped at 8am on a Monday. I booked Tunde through GetLabour and he arrived in Lekki in 40 minutes with proper testing gear. Clear invoice, no stories."</p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <strong>Adebayo Ogunleye</strong>
+                <span>Operations Lead, Lekki Phase 1</span>
+              </div>
+              <span class="testimonial-role">Hirer</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">"Before GetLabour, I spent days chasing referrals and worrying if clients would pay the balance. Now escrow confirms funds upfront and I get steady solar jobs across Abuja."</p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <strong>Amina Yusuf</strong>
+                <span>Solar &amp; Inverter Engineer, Wuse II</span>
+              </div>
+              <span class="testimonial-role">Pro</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">"I manage four short-let apartments in Port Harcourt. Having one place to book verified AC technicians and plumbers with saved invoices has saved me hours every week."</p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <strong>Chidinma Eze</strong>
+                <span>Property Manager, GRA Phase 2</span>
+              </div>
+              <span class="testimonial-role">Hirer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Artisans CTA Banner -->
+    <section id="for-artisans" style="padding: 8px 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="section-eyebrow">For Skilled Artisans</p>
+            <h2>Turn your craft into predictable weekly income.</h2>
+            <p>Join thousands of electricians, plumbers, welders, carpenters, and technicians winning real jobs across Nigeria. Set your own rates, build verified reviews, and receive guaranteed payouts on completion.</p>
+            <div class="cta-banner-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="banner-join-pro-btn">Create Your Free Pro Profile</button>
+              <a href="#job-board" class="btn btn-on-dark btn-lg">Browse Open Jobs</a>
+            </div>
+          </div>
+
+          <div class="cta-stats">
+            <div class="cta-stat-box">
+              <strong>₦0</strong>
+              <span>Cost to list your trade</span>
+            </div>
+            <div class="cta-stat-box">
+              <strong>24 hrs</strong>
+              <span>Fast payout settlement</span>
+            </div>
+            <div class="cta-stat-box">
+              <strong>4,200+</strong>
+              <span>Verified active artisans</span>
+            </div>
+            <div class="cta-stat-box">
+              <strong>92%</strong>
+              <span>Repeat hirer booking rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <span>GetLabour<span class="brand-tld">.com</span></span>
+          </a>
+          <p>Nigeria's trusted blue-collar marketplace connecting households, estates, and SMEs with verified skilled professionals.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Trades</h4>
+          <ul>
+            <li><button type="button" data-footer-trade="Electrician">Electricians</button></li>
+            <li><button type="button" data-footer-trade="Plumber">Plumbers</button></li>
+            <li><button type="button" data-footer-trade="Solar &amp; Inverter">Solar &amp; Inverter</button></li>
+            <li><button type="button" data-footer-trade="AC Technician">AC Technicians</button></li>
+            <li><button type="button" data-footer-trade="Carpenter">Carpenters</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Top Cities</h4>
+          <ul>
+            <li><button type="button" data-footer-city="Lagos">Lagos</button></li>
+            <li><button type="button" data-footer-city="Abuja">Abuja</button></li>
+            <li><button type="button" data-footer-city="Port Harcourt">Port Harcourt</button></li>
+            <li><button type="button" data-footer-city="Ibadan">Ibadan</button></li>
+            <li><button type="button" data-footer-city="Enugu">Enugu</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#rate-guide">Cost Guide &amp; Escrow</a></li>
+            <li><a href="#job-board">Live Job Board</a></li>
+            <li><button type="button" id="footer-post-job-btn">Post a Job</button></li>
+            <li><button type="button" id="footer-join-pro-btn">Join as a Pro</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 GetLabour.com. All rights reserved.</span>
+        <span>Support: hello@getlabour.com · +234 800 438 5226</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       Modals & Drawer
+       ======================================================================== -->
+
+  <!-- Artisan Profile & Booking Modal -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="profile-modal-title">Artisan Profile</h3>
+          <p id="profile-modal-subtitle">Verified professional</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="profile-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="profile-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Post a Job Modal -->
+  <div class="modal-backdrop" id="post-job-modal" role="dialog" aria-modal="true" aria-labelledby="post-job-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="post-job-modal-title">Post a Job</h3>
+          <p>Describe your task and get quotes from verified pros in your area.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="post-job-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="post-job-form" class="form-grid">
+          <div class="form-group full">
+            <label for="job-title-input">Job title *</label>
+            <input type="text" id="job-title-input" class="input" required placeholder="e.g., Fix leaking bathroom pipe and replace mixer tap" />
+          </div>
+          <div class="form-group">
+            <label for="job-trade-input">Trade needed *</label>
+            <select id="job-trade-input" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="job-urgency-input">When do you need it?</label>
+            <select id="job-urgency-input" class="select">
+              <option value="Emergency">Today / Emergency</option>
+              <option value="This week" selected>Within this week</option>
+              <option value="Flexible">Flexible schedule</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="job-city-input">City *</label>
+            <select id="job-city-input" class="select" required>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja</option>
+              <option value="Port Harcourt">Port Harcourt</option>
+              <option value="Ibadan">Ibadan</option>
+              <option value="Kano">Kano</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Benin City">Benin City</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="job-area-input">Neighborhood / Estate *</label>
+            <input type="text" id="job-area-input" class="input" required placeholder="e.g., Ikeja GRA, Wuse II" />
+          </div>
+          <div class="form-group">
+            <label for="job-budget-input">Estimated budget (₦) *</label>
+            <input type="number" id="job-budget-input" class="input tabular" min="5000" step="1000" required placeholder="e.g., 35000" />
+          </div>
+          <div class="form-group">
+            <label for="job-hirer-name">Your name *</label>
+            <input type="text" id="job-hirer-name" class="input" required placeholder="e.g., Funke Adeyemi" />
+          </div>
+          <div class="form-group full">
+            <label for="job-desc-input">Job details *</label>
+            <textarea id="job-desc-input" class="textarea" required placeholder="Briefly explain the issue, materials available, and access times..."></textarea>
+          </div>
+          <div class="form-group full" style="margin-top:6px;">
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Publish Job to Live Board</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Quote Modal -->
+  <div class="modal-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="quote-modal-title">Submit a Quote</h3>
+          <p id="quote-modal-job-label">Send your price &amp; availability to the hirer.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="quote-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="quote-form" class="form-grid">
+          <input type="hidden" id="quote-job-id" />
+          <div class="form-group">
+            <label for="quote-pro-name">Your name / business *</label>
+            <input type="text" id="quote-pro-name" class="input" required placeholder="e.g., Ibrahim Musa Technical" />
+          </div>
+          <div class="form-group">
+            <label for="quote-amount">Your quote (₦) *</label>
+            <input type="number" id="quote-amount" class="input tabular" min="5000" step="500" required placeholder="e.g., 30000" />
+          </div>
+          <div class="form-group full">
+            <label for="quote-eta">When can you start? *</label>
+            <select id="quote-eta" class="select">
+              <option value="Within 2 hours">Within 2 hours</option>
+              <option value="Tomorrow morning">Tomorrow morning</option>
+              <option value="Within 48 hours">Within 48 hours</option>
+              <option value="This weekend">This weekend</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="quote-note">Message to hirer *</label>
+            <textarea id="quote-note" class="textarea" required placeholder="Share your experience with similar jobs and what your price covers..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Send Quote</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join as a Pro Modal -->
+  <div class="modal-backdrop" id="join-pro-modal" role="dialog" aria-modal="true" aria-labelledby="join-pro-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="join-pro-modal-title">Join GetLabour as a Pro</h3>
+          <p>List your trade for free and appear immediately in the marketplace.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="join-pro-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="join-pro-form" class="form-grid">
+          <div class="form-group full">
+            <label for="pro-full-name">Full name *</label>
+            <input type="text" id="pro-full-name" class="input" required placeholder="e.g., Emeka Okafor" />
+          </div>
+          <div class="form-group">
+            <label for="pro-trade-select">Primary trade *</label>
+            <select id="pro-trade-select" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="pro-city-select">City *</label>
+            <select id="pro-city-select" class="select" required>
+              <option value="Lagos">Lagos</option>
+              <option value="Abuja">Abuja</option>
+              <option value="Port Harcourt">Port Harcourt</option>
+              <option value="Ibadan">Ibadan</option>
+              <option value="Kano">Kano</option>
+              <option value="Enugu">Enugu</option>
+              <option value="Benin City">Benin City</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pro-area-input">Base area *</label>
+            <input type="text" id="pro-area-input" class="input" required placeholder="e.g., Yaba, Surulere" />
+          </div>
+          <div class="form-group">
+            <label for="pro-rate-input">Starting call-out rate (₦) *</label>
+            <input type="number" id="pro-rate-input" class="input tabular" min="5000" step="1000" required placeholder="e.g., 15000" />
+          </div>
+          <div class="form-group">
+            <label for="pro-exp-input">Years of experience *</label>
+            <input type="number" id="pro-exp-input" class="input tabular" min="1" max="40" required value="5" />
+          </div>
+          <div class="form-group">
+            <label for="pro-phone-input">Phone number *</label>
+            <input type="tel" id="pro-phone-input" class="input" required placeholder="0803 000 0000" />
+          </div>
+          <div class="form-group full">
+            <label for="pro-bio-input">Short summary of your skills *</label>
+            <textarea id="pro-bio-input" class="textarea" required placeholder="Highlight the jobs you specialize in, tools you carry, and past project experience..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Create Pro Profile &amp; Go Live</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Activity Drawer -->
+  <div class="drawer-backdrop" id="activity-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="modal-header" style="position:relative;">
+        <div>
+          <h3 id="drawer-title">My Activity</h3>
+          <p>Saved locally in your browser.</p>
+        </div>
+        <button type="button" class="modal-close" id="close-activity-btn" aria-label="Close activity drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" data-drawer-tab="bookings">Bookings (<span id="tab-count-bookings">0</span>)</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="jobs">Posted Jobs (<span id="tab-count-jobs">0</span>)</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="quotes">Quotes (<span id="tab-count-quotes">0</span>)</button>
+      </div>
+      <div class="drawer-body" id="drawer-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
