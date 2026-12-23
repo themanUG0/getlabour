@@ -185,7 +185,7 @@
       yearsExp: 6,
       availableToday: true,
       featured: false,
-      monoBg: '#7C4327',
+      monoBg: '#0A3B99',
       bio: 'Interior and exterior decorative painter known for crisp masking, smooth screed preparation, damp treatment, and dust-free handover.',
       skills: ['Interior Screeding', 'Satin & Silk Finish', 'Exterior Weathercoat', 'Damp Proofing'],
       checks: ['NIN Verified', 'Phone Verified', 'Guarantor Checked'],
@@ -207,7 +207,7 @@
       yearsExp: 12,
       availableToday: true,
       featured: false,
-      monoBg: '#23323D',
+      monoBg: '#021A56',
       bio: 'Structural metal fabricator delivering heavy-duty security gates, burglary proofing, staircase railings, solar roof racks, and on-site welding.',
       skills: ['Security Gates', 'Burglary Proof', 'Stair Railings', 'Solar Racking'],
       checks: ['NIN Verified', 'Phone Verified', 'Guarantor Checked'],
@@ -229,7 +229,7 @@
       yearsExp: 9,
       availableToday: false,
       featured: false,
-      monoBg: '#2E4C3E',
+      monoBg: '#0D4FC4',
       bio: 'Porcelain, marble, and Spanish ceramic tile installer delivering laser-leveled floors, waterproof bathroom slopes, and neat epoxy grouting.',
       skills: ['Porcelain Flooring', 'Bathroom Waterproofing', 'Wall Cladding', 'Epoxy Grouting'],
       checks: ['NIN Verified', 'Phone Verified', 'Guarantor Checked'],
@@ -251,7 +251,7 @@
       yearsExp: 10,
       availableToday: true,
       featured: false,
-      monoBg: '#3D352E',
+      monoBg: '#072A75',
       bio: 'Petrol and diesel generator technician experienced with Mikano, Perkins, Sumec Firman, and Thermocool units. Servicing, ATS setup, and overhauls.',
       skills: ['Diesel Servicing', 'ATS Changeover', 'Carburetor Tuning', 'Engine Overhaul'],
       checks: ['NIN Verified', 'Phone Verified', 'Guarantor Checked'],
@@ -273,7 +273,7 @@
       yearsExp: 5,
       availableToday: true,
       featured: false,
-      monoBg: '#1F4E4A',
+      monoBg: '#1652B8',
       bio: 'Post-construction, move-in, and deep residential cleaning specialist bringing eco-friendly detergents, steam tools, and a vetted two-person crew.',
       skills: ['Post-Construction Clean', 'Deep Kitchen Degreasing', 'Upholstery Steam', 'Move-In Prep'],
       checks: ['NIN Verified', 'Phone Verified', 'Guarantor Checked'],
@@ -535,7 +535,7 @@
     const cardsHtml = displayed.map(pro => {
       const mediaHtml = pro.photo
         ? `<img src="${escapeHtml(pro.photo)}" alt="${escapeHtml(pro.name)} — ${escapeHtml(pro.trade)}" loading="lazy" />`
-        : `<div class="pro-media-monogram" style="--mono-bg:${pro.monoBg || '#23323D'}">
+        : `<div class="pro-media-monogram" style="--mono-bg:${pro.monoBg || '#021A56'}">
              <span class="pro-monogram-initials">${escapeHtml(getInitials(pro.name))}</span>
              <span class="pro-monogram-trade">${escapeHtml(pro.trade)}</span>
            </div>`;
@@ -740,7 +740,7 @@
 
     const mediaHtml = pro.photo
       ? `<img src="${escapeHtml(pro.photo)}" alt="${escapeHtml(pro.name)}" />`
-      : `<div class="pro-media-monogram" style="--mono-bg:${pro.monoBg || '#23323D'}; height:100%;">
+      : `<div class="pro-media-monogram" style="--mono-bg:${pro.monoBg || '#021A56'}; height:100%;">
            <span class="pro-monogram-initials">${escapeHtml(getInitials(pro.name))}</span>
          </div>`;
 
@@ -1239,7 +1239,7 @@
     // Join as a Pro Form Submission
     document.getElementById('join-pro-form').addEventListener('submit', e => {
       e.preventDefault();
-      const colors = ['#23323D', '#7C4327', '#2E4C3E', '#3D352E', '#1F4E4A'];
+      const colors = ['#021A56', '#0A3B99', '#0D4FC4', '#072A75', '#1652B8'];
       const newPro = {
         id: 'pro-' + Date.now(),
         name: document.getElementById('pro-full-name').value.trim(),
