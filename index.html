@@ -799,6 +799,139 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       Bottom-Nav Utility Panels: Chats, Verify, Account
+       ======================================================================== -->
+
+  <!-- Chats Messaging Modal -->
+  <div class="modal-backdrop" id="chats-modal" role="dialog" aria-modal="true" aria-labelledby="chats-modal-title">
+    <div class="modal-dialog app-panel-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="chats-modal-title">Chats</h3>
+          <p>Message verified artisans directly about quotes, timing, and scope.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="chats-modal" aria-label="Close chats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="chats-shell" id="chats-shell">
+        <aside class="chats-sidebar" aria-label="Conversations">
+          <div class="chats-search-wrap">
+            <input type="text" id="chat-search-input" class="input" placeholder="Search conversations..." />
+          </div>
+          <div class="chats-list" id="chats-list">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+        <section class="chats-thread" aria-label="Active conversation">
+          <div class="chats-thread-head" id="chats-thread-head">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="chats-messages" id="chats-messages">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="chats-quick-replies" id="chats-quick-replies">
+            <button type="button" class="quick-reply-chip" data-quick-reply="Are you available today?">Available today?</button>
+            <button type="button" class="quick-reply-chip" data-quick-reply="Can you share your full labour quote?">Share quote</button>
+            <button type="button" class="quick-reply-chip" data-quick-reply="I am ready to book via Escrow.">Ready to book</button>
+          </div>
+          <form class="chats-composer" id="chat-send-form">
+            <label for="chat-message-input" class="sr-only">Write a message</label>
+            <input type="text" id="chat-message-input" class="input" placeholder="Write a message..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verify Center Modal -->
+  <div class="modal-backdrop" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-modal-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="verify-modal-title">Verification Center</h3>
+          <p>Confirm your identity or check any artisan's GetLabour Badge ID.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="verify-modal" aria-label="Close verification center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" data-verify-tab="my-kyc">Verify My Account</button>
+        <button type="button" class="drawer-tab" data-verify-tab="lookup">Verify an Artisan ID</button>
+      </div>
+      <div class="modal-body" id="verify-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Hub Modal -->
+  <div class="modal-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="account-modal-title">Account</h3>
+          <p>Manage your profile, role, activity, and preferences.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="account-modal" aria-label="Close account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="account-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent 4-Icon Bottom Navigation Bar (Home · Chats · Verify · Account) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Main quick navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-nav-item active" data-bottom-tab="home" id="bnav-home" aria-current="page">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5L12 3.5l8 7V19a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19v-8.5z"/>
+            <path d="M9.5 20.8V14a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8v6.8"/>
+          </svg>
+        </span>
+        <span class="bnav-label">Home</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="chats" id="bnav-chats">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 11.8a8.5 8.5 0 1 1-12.5 7.5L3.8 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 11.8z"/>
+          </svg>
+          <span class="bnav-badge" id="bnav-chats-badge" hidden>0</span>
+        </span>
+        <span class="bnav-label">Chats</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="verify" id="bnav-verify">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.8l7.5 3.1v5.6c0 4.8-3.1 8.5-7.5 9.8-4.4-1.3-7.5-5-7.5-9.8V5.9L12 2.8z"/>
+            <path d="M8.8 12.1l2.2 2.2 4.4-4.4"/>
+          </svg>
+          <span class="bnav-dot" id="bnav-verify-dot" hidden></span>
+        </span>
+        <span class="bnav-label">Verify</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="account" id="bnav-account">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="3.8"/>
+            <path d="M4.5 20.2a7.5 7.5 0 0 1 15 0z"/>
+          </svg>
+        </span>
+        <span class="bnav-label">Account</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 

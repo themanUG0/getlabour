@@ -353,6 +353,78 @@
     ]
   };
 
+  // ---- Default Seed Conversations & Account ----
+  const DEFAULT_CHATS = [
+    {
+      id: 'chat-pro-1',
+      proId: 'pro-1',
+      name: 'Tunde Balogun',
+      trade: 'Electrician',
+      photo: 'assets/pro_electrician.jpg',
+      unread: 1,
+      messages: [
+        { from: 'in', text: 'Good afternoon! I saw your request about the DB board inspection in Lekki.', time: '10:12 AM' },
+        { from: 'out', text: 'Hi Tunde, yes — the kitchen breaker trips whenever the microwave runs.', time: '10:14 AM' },
+        { from: 'in', text: 'That sounds like an overloaded circuit or loose breaker terminal. I can check it today by 2pm for ₦15,000 call-out.', time: '10:16 AM' }
+      ]
+    },
+    {
+      id: 'chat-pro-3',
+      proId: 'pro-3',
+      name: 'Amina Yusuf',
+      trade: 'Solar & Inverter',
+      photo: 'assets/pro_solar.jpg',
+      unread: 1,
+      messages: [
+        { from: 'in', text: 'Hello! Thanks for checking my profile. What inverter capacity are you planning to install?', time: 'Yesterday' },
+        { from: 'in', text: 'If you share your daily appliance list, I can send a clean load breakdown here.', time: 'Yesterday' }
+      ]
+    },
+    {
+      id: 'chat-pro-2',
+      proId: 'pro-2',
+      name: 'Chukwudi Nwosu',
+      trade: 'Plumber',
+      photo: 'assets/pro_plumber.jpg',
+      unread: 0,
+      messages: [
+        { from: 'out', text: 'Hi Chukwudi, do you carry angle valves and braided hoses for kitchen mixers?', time: 'Mon' },
+        { from: 'in', text: 'Yes, I always keep stainless valves and PTFE tape in my kit. Let me know when you want me to come by.', time: 'Mon' }
+      ]
+    }
+  ];
+
+  const DEFAULT_ACCOUNT = {
+    name: 'Guest Hirer',
+    phone: '+234 803 555 0192',
+    email: 'guest@getlabour.com',
+    city: 'Lagos',
+    role: 'Hirer',
+    prefs: {
+      jobAlerts: true,
+      chatNotifs: true,
+      escrowUpdates: true
+    }
+  };
+
+  function getProBadgeId(pro) {
+    const map = {
+      'pro-1': 'GL-V-1042',
+      'pro-2': 'GL-V-1055',
+      'pro-3': 'GL-V-1089',
+      'pro-4': 'GL-V-1104',
+      'pro-5': 'GL-V-1128',
+      'pro-6': 'GL-V-1151',
+      'pro-7': 'GL-V-1166',
+      'pro-8': 'GL-V-1182',
+      'pro-9': 'GL-V-1209',
+      'pro-10': 'GL-V-1234'
+    };
+    if (map[pro.id]) return map[pro.id];
+    const tail = String(pro.id).replace(/\D/g, '').slice(-4) || '9001';
+    return 'GL-V-' + tail;
+  }
+
   // ---- State Management ----
   function loadState() {
     try {
@@ -362,10 +434,36 @@
         customJobs: Array.isArray(saved.customJobs) ? saved.customJobs : [],
         bookings: Array.isArray(saved.bookings) ? saved.bookings : [],
         quotes: Array.isArray(saved.quotes) ? saved.quotes : [],
-        quoteCounts: saved.quoteCounts && typeof saved.quoteCounts === 'object' ? saved.quoteCounts : {}
+        quoteCounts: saved.quoteCounts && typeof saved.quoteCounts === 'object' ? saved.quoteCounts : {},
+        chats: Array.isArray(saved.chats) ? saved.chats : JSON.parse(JSON.stringify(DEFAULT_CHATS)),
+        verification: saved.verification && typeof saved.verification === 'object'
+          ? {
+              phone: Boolean(saved.verification.phone),
+              nin: Boolean(saved.verification.nin),
+              ninMasked: saved.verification.ninMasked || '',
+              address: Boolean(saved.verification.address),
+              addressText: saved.verification.addressText || ''
+            }
+          : { phone: true, nin: false, ninMasked: '', address: false, addressText: '' },
+        account: saved.account && typeof saved.account === 'object'
+          ? {
+              ...DEFAULT_ACCOUNT,
+              ...saved.account,
+              prefs: { ...DEFAULT_ACCOUNT.prefs, ...(saved.account.prefs || {}) }
+            }
+          : JSON.parse(JSON.stringify(DEFAULT_ACCOUNT))
       };
     } catch {
-      return { customPros: [], customJobs: [], bookings: [], quotes: [], quoteCounts: {} };
+      return {
+        customPros: [],
+        customJobs: [],
+        bookings: [],
+        quotes: [],
+        quoteCounts: {},
+        chats: JSON.parse(JSON.stringify(DEFAULT_CHATS)),
+        verification: { phone: true, nin: false, ninMasked: '', address: false, addressText: '' },
+        account: JSON.parse(JSON.stringify(DEFAULT_ACCOUNT))
+      };
     }
   }
 
@@ -375,6 +473,9 @@
   let currentDrawerTab = 'bookings';
   let activeProfileId = null;
   let selectedPkgIdx = 0;
+  let activeChatId = state.chats[0]?.id || null;
+  let currentVerifyTab = 'my-kyc';
+  let lastLookupResult = null;
 
   function saveState() {
     try {
@@ -760,6 +861,10 @@
             <span><strong>${pro.jobsDone}</strong> jobs completed</span>
             <span><strong>${pro.yearsExp} yrs</strong> experience</span>
             <span>Replies in <strong>~${escapeHtml(pro.responseTime)}</strong></span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button type="button" class="btn btn-outline btn-sm" id="profile-message-btn">Message ${escapeHtml(pro.name.split(' ')[0])}</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="profile-verify-btn" style="border:1px solid var(--border-light);">Badge ID: ${escapeHtml(getProBadgeId(pro))}</button>
           </div>
         </div>
       </div>
@@ -1300,6 +1405,658 @@
     });
   }
 
+  // ========================================================================
+  // Bottom Navigation Utilities: Home · Chats · Verify · Account
+  // ========================================================================
+  function setActiveBottomTab(tabName) {
+    document.querySelectorAll('[data-bottom-tab]').forEach(btn => {
+      const isMatch = btn.getAttribute('data-bottom-tab') === tabName;
+      btn.classList.toggle('active', isMatch);
+      if (isMatch) {
+        btn.setAttribute('aria-current', 'page');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function closeAllAppModals() {
+    ['chats-modal', 'verify-modal', 'account-modal'].forEach(id => {
+      document.getElementById(id)?.classList.remove('open');
+    });
+    if (!document.querySelector('.modal-backdrop.open, .drawer-backdrop.open')) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  function getVerificationProgress() {
+    const v = state.verification;
+    const steps = [v.phone, v.nin, v.address].filter(Boolean).length;
+    return { done: steps, total: 3, pct: Math.round((steps / 3) * 100), isFull: steps === 3 };
+  }
+
+  function updateBottomNavBadges() {
+    const unread = state.chats.reduce((sum, c) => sum + (c.unread || 0), 0);
+    const badge = document.getElementById('bnav-chats-badge');
+    if (badge) {
+      badge.textContent = unread;
+      badge.hidden = unread === 0;
+    }
+    const verDot = document.getElementById('bnav-verify-dot');
+    if (verDot) {
+      verDot.hidden = getVerificationProgress().isFull;
+    }
+  }
+
+  // ---- Chats Logic ----
+  function nowTimeLabel() {
+    return new Date().toLocaleTimeString('en-NG', { hour: 'numeric', minute: '2-digit' });
+  }
+
+  function openChatsModal(preselectId) {
+    closeAllAppModals();
+    closeActivityDrawer();
+    if (preselectId) activeChatId = preselectId;
+    if (!activeChatId && state.chats.length) activeChatId = state.chats[0].id;
+    renderChats();
+    openModal('chats-modal');
+    setActiveBottomTab('chats');
+  }
+
+  function openChatWithPro(pro) {
+    let existing = state.chats.find(c => c.proId === pro.id);
+    if (!existing) {
+      existing = {
+        id: 'chat-' + pro.id,
+        proId: pro.id,
+        name: pro.name,
+        trade: pro.trade,
+        photo: pro.photo || '',
+        unread: 0,
+        messages: [
+          { from: 'in', text: `Hi! I'm ${pro.name}, verified ${pro.trade} in ${pro.area}, ${pro.city}. How can I help you today?`, time: nowTimeLabel() }
+        ]
+      };
+      state.chats.unshift(existing);
+      saveState();
+    }
+    activeChatId = existing.id;
+    document.getElementById('chats-shell')?.classList.add('thread-open');
+    openChatsModal(existing.id);
+  }
+
+  function renderChats() {
+    const q = (document.getElementById('chat-search-input')?.value || '').trim().toLowerCase();
+    const listEl = document.getElementById('chats-list');
+    const headEl = document.getElementById('chats-thread-head');
+    const msgEl = document.getElementById('chats-messages');
+    const shell = document.getElementById('chats-shell');
+
+    const filtered = state.chats.filter(c => {
+      if (!q) return true;
+      return `${c.name} ${c.trade} ${(c.messages[c.messages.length - 1]?.text || '')}`.toLowerCase().includes(q);
+    });
+
+    listEl.innerHTML = filtered.length
+      ? filtered.map(c => {
+          const last = c.messages[c.messages.length - 1];
+          const avatar = c.photo
+            ? `<img src="${escapeHtml(c.photo)}" alt="${escapeHtml(c.name)}" />`
+            : escapeHtml(getInitials(c.name));
+          return `
+            <button type="button" class="chat-item ${c.id === activeChatId ? 'active' : ''}" data-chat-id="${escapeHtml(c.id)}">
+              <span class="chat-avatar">${avatar}</span>
+              <span class="chat-item-body">
+                <span class="chat-item-top">
+                  <strong>${escapeHtml(c.name)}</strong>
+                  <span class="chat-item-time">${escapeHtml(last?.time || '')}</span>
+                </span>
+                <span class="chat-item-trade" style="display:block;">${escapeHtml(c.trade)}</span>
+                <span class="chat-item-preview" style="display:block;">${escapeHtml(last?.text || 'No messages yet')}</span>
+              </span>
+              ${c.unread > 0 ? `<span class="chat-unread-pill">${c.unread}</span>` : ''}
+            </button>
+          `;
+        }).join('')
+      : `<div style="padding:24px 12px; text-align:center; font-size:13px; color:var(--ink-muted);">No matching conversations.</div>`;
+
+    listEl.querySelectorAll('[data-chat-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChatId = btn.getAttribute('data-chat-id');
+        const chat = state.chats.find(x => x.id === activeChatId);
+        if (chat && chat.unread) {
+          chat.unread = 0;
+          saveState();
+          updateBottomNavBadges();
+        }
+        shell.classList.add('thread-open');
+        renderChats();
+      });
+    });
+
+    const active = state.chats.find(c => c.id === activeChatId) || state.chats[0];
+    if (!active) {
+      headEl.innerHTML = `<div class="chats-thread-user"><strong>No conversation selected</strong></div>`;
+      msgEl.innerHTML = '';
+      return;
+    }
+
+    if (active.unread > 0 && document.getElementById('chats-modal').classList.contains('open')) {
+      active.unread = 0;
+      saveState();
+      updateBottomNavBadges();
+    }
+
+    const headAvatar = active.photo
+      ? `<img src="${escapeHtml(active.photo)}" alt="${escapeHtml(active.name)}" />`
+      : escapeHtml(getInitials(active.name));
+
+    headEl.innerHTML = `
+      <div class="chats-thread-user">
+        <button type="button" class="chat-back-btn" id="chat-back-btn">Back</button>
+        <span class="chat-avatar" style="width:36px; height:36px; font-size:13px;">${headAvatar}</span>
+        <div>
+          <strong>${escapeHtml(active.name)}</strong>
+          <span>${escapeHtml(active.trade)} · Typically replies quickly</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="chat-book-pro-btn">Book Pro</button>
+    `;
+
+    document.getElementById('chat-back-btn')?.addEventListener('click', () => {
+      shell.classList.remove('thread-open');
+    });
+    document.getElementById('chat-book-pro-btn')?.addEventListener('click', () => {
+      closeModal('chats-modal');
+      setActiveBottomTab('home');
+      openProfileModal(active.proId, true);
+    });
+
+    msgEl.innerHTML = active.messages.map(m => `
+      <div class="msg-bubble ${m.from === 'out' ? 'outgoing' : 'incoming'}">
+        ${escapeHtml(m.text)}
+        <span class="msg-meta">${escapeHtml(m.time)}</span>
+      </div>
+    `).join('');
+    msgEl.scrollTop = msgEl.scrollHeight;
+  }
+
+  function sendChatMessage(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    const chat = state.chats.find(c => c.id === activeChatId);
+    if (!chat) return;
+    chat.messages.push({ from: 'out', text: clean, time: nowTimeLabel() });
+    saveState();
+    renderChats();
+
+    const lower = clean.toLowerCase();
+    let reply = `Thanks for reaching out! I've noted that and can confirm details right away. Would you like to lock in a slot with GetLabour Escrow?`;
+    if (lower.includes('available')) {
+      reply = `Yes, I have an open window later today. Share your street/estate and I can confirm arrival time.`;
+    } else if (lower.includes('quote') || lower.includes('price')) {
+      const pro = getAllPros().find(p => p.id === chat.proId);
+      reply = `My call-out starts at ${naira(pro ? pro.rate : 15000)} for inspection, and I'll confirm final labour before any work begins.`;
+    } else if (lower.includes('book') || lower.includes('escrow')) {
+      reply = `Great! Click "Book Pro" above to select your time window and complete your escrow-protected request.`;
+    }
+
+    const replyChatId = chat.id;
+    setTimeout(() => {
+      const target = state.chats.find(c => c.id === replyChatId);
+      if (!target) return;
+      target.messages.push({ from: 'in', text: reply, time: nowTimeLabel() });
+      const chatsOpen = document.getElementById('chats-modal').classList.contains('open');
+      if (!chatsOpen || activeChatId !== replyChatId) {
+        target.unread = (target.unread || 0) + 1;
+      }
+      saveState();
+      updateBottomNavBadges();
+      if (chatsOpen) renderChats();
+    }, 900);
+  }
+
+  // ---- Verify Center Logic ----
+  function openVerifyModal(tab, prefillBadge) {
+    closeAllAppModals();
+    closeActivityDrawer();
+    currentVerifyTab = tab || currentVerifyTab;
+    document.querySelectorAll('[data-verify-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-verify-tab') === currentVerifyTab);
+    });
+    if (prefillBadge) {
+      lastLookupResult = findProByBadge(prefillBadge);
+    }
+    renderVerifyBody(prefillBadge || '');
+    openModal('verify-modal');
+    setActiveBottomTab('verify');
+  }
+
+  function findProByBadge(raw) {
+    const query = String(raw || '').trim().toUpperCase();
+    if (!query) return null;
+    const match = getAllPros().find(p => getProBadgeId(p).toUpperCase() === query);
+    return match ? { found: true, query, pro: match } : { found: false, query };
+  }
+
+  function renderVerifyBody(prefillCode) {
+    const body = document.getElementById('verify-modal-body');
+    const prog = getVerificationProgress();
+
+    if (currentVerifyTab === 'my-kyc') {
+      const v = state.verification;
+      body.innerHTML = `
+        <div class="verify-progress-card">
+          <div class="verify-progress-head">
+            <strong>${prog.isFull ? 'Account Fully Verified' : 'Complete Your Verification'}</strong>
+            <span>${prog.done} of ${prog.total} steps · ${prog.pct}%</span>
+          </div>
+          <div class="verify-bar-track">
+            <div class="verify-bar-fill" style="width:${prog.pct}%;"></div>
+          </div>
+          <p style="font-size:13px; color:#B8CAEB; margin-top:10px;">
+            Verified accounts unlock faster bookings, instant artisan replies, and priority escrow dispute support. (Saved locally in this demo.)
+          </p>
+        </div>
+
+        <div class="verify-steps">
+          <div class="verify-step-card ${v.phone ? 'done' : ''}">
+            <div class="verify-step-top">
+              <div>
+                <h4>1. Phone Number Verification</h4>
+                <p>${v.phone ? `Confirmed: ${escapeHtml(state.account.phone)}` : 'Verify your Nigerian mobile number via OTP.'}</p>
+              </div>
+              <span class="status-pill ${v.phone ? 'status-confirmed' : 'status-open'}">${v.phone ? 'Verified' : 'Pending'}</span>
+            </div>
+            ${!v.phone ? `
+              <div class="verify-inline-form">
+                <input type="tel" id="kyc-phone-input" class="input" value="${escapeHtml(state.account.phone)}" placeholder="0803 000 0000" />
+                <button type="button" class="btn btn-primary btn-sm" id="kyc-phone-btn">Confirm OTP</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="verify-step-card ${v.nin ? 'done' : ''}">
+            <div class="verify-step-top">
+              <div>
+                <h4>2. NIN / Government ID Check</h4>
+                <p>${v.nin ? `Verified NIN ending in ${escapeHtml(v.ninMasked)}` : 'Enter any 11-digit NIN format to complete demo ID verification.'}</p>
+              </div>
+              <span class="status-pill ${v.nin ? 'status-confirmed' : 'status-open'}">${v.nin ? 'Verified' : 'Required'}</span>
+            </div>
+            ${!v.nin ? `
+              <form class="verify-inline-form" id="kyc-nin-form">
+                <input type="text" id="kyc-nin-input" class="input tabular" maxlength="11" inputmode="numeric" placeholder="Enter 11-digit NIN (e.g. 12345678901)" required />
+                <button type="submit" class="btn btn-primary btn-sm">Verify NIN</button>
+              </form>
+            ` : ''}
+          </div>
+
+          <div class="verify-step-card ${v.address ? 'done' : ''}">
+            <div class="verify-step-top">
+              <div>
+                <h4>3. Address &amp; Guarantor Confirmation</h4>
+                <p>${v.address ? `Saved area: ${escapeHtml(v.addressText)}` : 'Confirm your primary estate or neighborhood for trusted matching.'}</p>
+              </div>
+              <span class="status-pill ${v.address ? 'status-confirmed' : 'status-open'}">${v.address ? 'Verified' : 'Pending'}</span>
+            </div>
+            ${!v.address ? `
+              <form class="verify-inline-form" id="kyc-address-form">
+                <input type="text" id="kyc-address-input" class="input" placeholder="e.g., Admiralty Way, Lekki Phase 1, Lagos" required />
+                <button type="submit" class="btn btn-primary btn-sm">Save &amp; Verify</button>
+              </form>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('kyc-phone-btn')?.addEventListener('click', () => {
+        const val = document.getElementById('kyc-phone-input').value.trim();
+        if (val) state.account.phone = val;
+        state.verification.phone = true;
+        saveState();
+        updateBottomNavBadges();
+        renderVerifyBody();
+        showToast('Phone number verified!');
+      });
+
+      document.getElementById('kyc-nin-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const digits = document.getElementById('kyc-nin-input').value.replace(/\D/g, '');
+        if (digits.length !== 11) {
+          showToast('Please enter exactly 11 digits for NIN format.');
+          return;
+        }
+        state.verification.nin = true;
+        state.verification.ninMasked = '•••••••' + digits.slice(-4);
+        saveState();
+        updateBottomNavBadges();
+        renderVerifyBody();
+        showToast('NIN verified! Your trust badge is updated.');
+      });
+
+      document.getElementById('kyc-address-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const addr = document.getElementById('kyc-address-input').value.trim();
+        if (!addr) return;
+        state.verification.address = true;
+        state.verification.addressText = addr;
+        saveState();
+        updateBottomNavBadges();
+        renderVerifyBody();
+        showToast('Address confirmed! You are now fully verified.');
+      });
+    } else {
+      const sampleCode = prefillCode || (lastLookupResult?.query || 'GL-V-1042');
+      let resultHtml = '';
+      if (lastLookupResult) {
+        if (lastLookupResult.found) {
+          const p = lastLookupResult.pro;
+          resultHtml = `
+            <div class="verify-result-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <span class="ver-badge" style="background:#FFFFFF; margin-bottom:8px;">${ICONS.shield} Authentic GetLabour Pro</span>
+                  <h4 style="font-size:19px;">${escapeHtml(p.name)}</h4>
+                  <p style="font-size:13.5px; color:var(--ink-body); margin-top:2px;">${escapeHtml(p.trade)} · ${escapeHtml(p.area)}, ${escapeHtml(p.city)}</p>
+                  <p style="font-size:12.5px; color:var(--ink-muted); margin-top:6px;">Badge ID: <strong>${escapeHtml(getProBadgeId(p))}</strong> · ${p.jobsDone} completed jobs · Rating ${Number(p.rating).toFixed(1)}</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="lookup-msg-btn">Message</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="lookup-view-btn">View Profile</button>
+                </div>
+              </div>
+              <div class="profile-badges" style="margin-top:12px;">
+                ${(p.checks || ['NIN Verified', 'Phone Verified']).map(c => `<span class="ver-badge" style="background:#FFFFFF;">${ICONS.check} ${escapeHtml(c)}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          resultHtml = `
+            <div class="verify-result-card not-found">
+              <h4>No match found for "${escapeHtml(lastLookupResult.query)}"</h4>
+              <p style="font-size:13.5px; color:var(--ink-muted); margin-top:4px;">Double-check the badge ID or select one of the verified sample IDs above. Never pay off-platform without verifying.</p>
+            </div>
+          `;
+        }
+      }
+
+      body.innerHTML = `
+        <p style="font-size:14px; color:var(--ink-muted); margin-bottom:14px;">
+          Before letting an artisan into your home or office, confirm their GetLabour Badge ID here.
+        </p>
+        <form id="badge-lookup-form" class="verify-inline-form" style="margin-top:0;">
+          <label for="badge-lookup-input" class="sr-only">Artisan Badge ID</label>
+          <input type="text" id="badge-lookup-input" class="input" value="${escapeHtml(sampleCode)}" placeholder="e.g., GL-V-1042" required />
+          <button type="submit" class="btn btn-primary">Verify Badge</button>
+        </form>
+        <div class="hero-tags" style="margin-top:12px;">
+          <span>Try:</span>
+          <button type="button" class="hero-tag-btn" data-sample-badge="GL-V-1042">GL-V-1042 (Tunde)</button>
+          <button type="button" class="hero-tag-btn" data-sample-badge="GL-V-1089">GL-V-1089 (Amina)</button>
+          <button type="button" class="hero-tag-btn" data-sample-badge="GL-V-1055">GL-V-1055 (Chukwudi)</button>
+        </div>
+        ${resultHtml}
+      `;
+
+      document.getElementById('badge-lookup-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const code = document.getElementById('badge-lookup-input').value;
+        lastLookupResult = findProByBadge(code);
+        renderVerifyBody(code);
+      });
+      body.querySelectorAll('[data-sample-badge]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-sample-badge');
+          lastLookupResult = findProByBadge(code);
+          renderVerifyBody(code);
+        });
+      });
+      document.getElementById('lookup-view-btn')?.addEventListener('click', () => {
+        const p = lastLookupResult?.pro;
+        if (!p) return;
+        closeModal('verify-modal');
+        setActiveBottomTab('home');
+        openProfileModal(p.id, false);
+      });
+      document.getElementById('lookup-msg-btn')?.addEventListener('click', () => {
+        const p = lastLookupResult?.pro;
+        if (!p) return;
+        closeModal('verify-modal');
+        openChatWithPro(p);
+      });
+    }
+  }
+
+  // ---- Account Hub Logic ----
+  function openAccountModal() {
+    closeAllAppModals();
+    closeActivityDrawer();
+    renderAccountBody();
+    openModal('account-modal');
+    setActiveBottomTab('account');
+  }
+
+  function renderAccountBody() {
+    const body = document.getElementById('account-modal-body');
+    const a = state.account;
+    const prog = getVerificationProgress();
+    const unread = state.chats.reduce((s, c) => s + (c.unread || 0), 0);
+
+    body.innerHTML = `
+      <div class="account-hero">
+        <div class="account-id">
+          <div class="account-avatar">${escapeHtml(getInitials(a.name))}</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-family:var(--font-display); font-size:19px; color:var(--ink-primary);">${escapeHtml(a.name)}</strong>
+              <span class="ver-badge">${ICONS.shield} ${prog.isFull ? 'Verified' : `${prog.done}/3 Verified`}</span>
+            </div>
+            <span style="font-size:13px; color:var(--ink-muted);">${escapeHtml(a.role)} · ${escapeHtml(a.city)} · ${escapeHtml(a.phone)}</span>
+          </div>
+        </div>
+        <div class="role-tabs" role="tablist" aria-label="Account role">
+          <button type="button" class="role-tab ${a.role === 'Hirer' ? 'active' : ''}" data-acct-role="Hirer">Hirer</button>
+          <button type="button" class="role-tab ${a.role === 'Artisan Pro' ? 'active' : ''}" data-acct-role="Artisan Pro">Artisan Pro</button>
+        </div>
+      </div>
+
+      <div class="account-stats-grid">
+        <button type="button" class="account-stat-btn" id="acct-go-bookings">
+          <strong>${state.bookings.length}</strong>
+          <span>Bookings</span>
+        </button>
+        <button type="button" class="account-stat-btn" id="acct-go-jobs">
+          <strong>${state.customJobs.length}</strong>
+          <span>Posted Jobs</span>
+        </button>
+        <button type="button" class="account-stat-btn" id="acct-go-quotes">
+          <strong>${state.quotes.length}</strong>
+          <span>Sent Quotes</span>
+        </button>
+        <button type="button" class="account-stat-btn" id="acct-go-chats">
+          <strong>${unread}</strong>
+          <span>Unread Chats</span>
+        </button>
+      </div>
+
+      <div class="modal-section-title" style="margin-top:0;">Profile details</div>
+      <form id="account-profile-form" class="form-grid">
+        <div class="form-group">
+          <label for="acct-name">Full name</label>
+          <input type="text" id="acct-name" class="input" value="${escapeHtml(a.name)}" required />
+        </div>
+        <div class="form-group">
+          <label for="acct-phone">Phone number</label>
+          <input type="tel" id="acct-phone" class="input" value="${escapeHtml(a.phone)}" required />
+        </div>
+        <div class="form-group">
+          <label for="acct-email">Email</label>
+          <input type="email" id="acct-email" class="input" value="${escapeHtml(a.email)}" required />
+        </div>
+        <div class="form-group">
+          <label for="acct-city">Default city</label>
+          <select id="acct-city" class="select">
+            ${['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Enugu', 'Benin City'].map(c => `<option value="${c}" ${a.city === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">Save Profile</button>
+        </div>
+      </form>
+
+      <div class="modal-section-title">Notifications</div>
+      <div class="pref-list">
+        <div class="pref-row">
+          <div>
+            <strong>Job board alerts</strong>
+            <span>Get notified when matching jobs are posted in ${escapeHtml(a.city)}.</span>
+          </div>
+          <button type="button" class="switch-btn ${a.prefs.jobAlerts ? 'on' : ''}" data-pref-key="jobAlerts" aria-label="Toggle job board alerts" aria-pressed="${a.prefs.jobAlerts}"></button>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Direct chat messages</strong>
+            <span>Instant alerts for replies from verified pros and hirers.</span>
+          </div>
+          <button type="button" class="switch-btn ${a.prefs.chatNotifs ? 'on' : ''}" data-pref-key="chatNotifs" aria-label="Toggle direct chat notifications" aria-pressed="${a.prefs.chatNotifs}"></button>
+        </div>
+        <div class="pref-row">
+          <div>
+            <strong>Escrow &amp; payout updates</strong>
+            <span>Receipts and status updates when jobs move to completed.</span>
+          </div>
+          <button type="button" class="switch-btn ${a.prefs.escrowUpdates ? 'on' : ''}" data-pref-key="escrowUpdates" aria-label="Toggle escrow notifications" aria-pressed="${a.prefs.escrowUpdates}"></button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:22px; padding-top:16px; border-top:1px solid var(--border-light);">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="acct-open-verify">Manage Verification</button>
+          <button type="button" class="btn btn-outline btn-sm" id="acct-join-pro">Join as a Pro</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="acct-reset-demo" style="color:var(--ink-muted);">Reset Demo Data</button>
+      </div>
+    `;
+
+    body.querySelectorAll('[data-acct-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.account.role = btn.getAttribute('data-acct-role');
+        saveState();
+        renderAccountBody();
+        showToast(`Switched account role to ${state.account.role}.`);
+      });
+    });
+
+    document.getElementById('acct-go-bookings').addEventListener('click', () => {
+      closeModal('account-modal'); setActiveBottomTab('home'); openActivityDrawer('bookings');
+    });
+    document.getElementById('acct-go-jobs').addEventListener('click', () => {
+      closeModal('account-modal'); setActiveBottomTab('home'); openActivityDrawer('jobs');
+    });
+    document.getElementById('acct-go-quotes').addEventListener('click', () => {
+      closeModal('account-modal'); setActiveBottomTab('home'); openActivityDrawer('quotes');
+    });
+    document.getElementById('acct-go-chats').addEventListener('click', () => {
+      openChatsModal();
+    });
+
+    document.getElementById('account-profile-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.account.name = document.getElementById('acct-name').value.trim();
+      state.account.phone = document.getElementById('acct-phone').value.trim();
+      state.account.email = document.getElementById('acct-email').value.trim();
+      state.account.city = document.getElementById('acct-city').value;
+      saveState();
+      renderAccountBody();
+      showToast('Account profile saved!');
+    });
+
+    body.querySelectorAll('[data-pref-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pref-key');
+        state.account.prefs[key] = !state.account.prefs[key];
+        saveState();
+        btn.classList.toggle('on', state.account.prefs[key]);
+        btn.setAttribute('aria-pressed', String(state.account.prefs[key]));
+      });
+    });
+
+    document.getElementById('acct-open-verify').addEventListener('click', () => openVerifyModal('my-kyc'));
+    document.getElementById('acct-join-pro').addEventListener('click', () => {
+      closeModal('account-modal'); setActiveBottomTab('home'); openModal('join-pro-modal');
+    });
+    document.getElementById('acct-reset-demo').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      activeChatId = state.chats[0]?.id || null;
+      lastLookupResult = null;
+      renderPros();
+      renderJobs();
+      updateActivityCounts();
+      updateBottomNavBadges();
+      renderAccountBody();
+      showToast('Demo data reset to defaults.');
+    });
+  }
+
+  function initBottomNav() {
+    document.querySelectorAll('[data-bottom-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-bottom-tab');
+        if (tab === 'home') {
+          closeAllAppModals();
+          closeActivityDrawer();
+          setActiveBottomTab('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (tab === 'chats') {
+          openChatsModal();
+        } else if (tab === 'verify') {
+          openVerifyModal(currentVerifyTab);
+        } else if (tab === 'account') {
+          openAccountModal();
+        }
+      });
+    });
+
+    // Sync active tab back to Home when closing Chats / Verify / Account modals
+    ['chats-modal', 'verify-modal', 'account-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', e => {
+        if (e.target === el) setActiveBottomTab('home');
+      });
+      el.querySelectorAll(`[data-close-modal="${id}"]`).forEach(btn => {
+        btn.addEventListener('click', () => setActiveBottomTab('home'));
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setActiveBottomTab('home');
+    });
+
+    // Chat composer, search & quick replies
+    document.getElementById('chat-search-input')?.addEventListener('input', renderChats);
+    document.getElementById('chat-send-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chat-message-input');
+      sendChatMessage(input.value);
+      input.value = '';
+    });
+    document.querySelectorAll('[data-quick-reply]').forEach(chip => {
+      chip.addEventListener('click', () => sendChatMessage(chip.getAttribute('data-quick-reply')));
+    });
+
+    // Verify modal tabs
+    document.querySelectorAll('[data-verify-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentVerifyTab = tab.getAttribute('data-verify-tab');
+        document.querySelectorAll('[data-verify-tab]').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderVerifyBody();
+      });
+    });
+  }
+
   // ---- Bootstrap ----
   function init() {
     populateTradeSelects();
@@ -1309,7 +2066,9 @@
     renderHowItWorks('hirer');
     updateEstimator();
     updateActivityCounts();
+    updateBottomNavBadges();
     initEvents();
+    initBottomNav();
   }
 
   if (document.readyState === 'loading') {
